@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the technical note when using these analyses and credit the original data sources listed in the README."
+title: "Interpreting the cloud ceiling axis in a Chicago bird collision study"
+authors:
+  - family-names: Pereverzev
+    given-names: Artem
+type: software
+preferred-citation:
+  type: unpublished
+  title: "Interpreting the cloud ceiling axis in a Chicago bird collision study"
+  authors:
+    - family-names: Pereverzev
+      given-names: Artem
+  notes: "Independent technical note, draft."
+keywords:
+  - bird-building collisions
+  - cloud ceiling
+  - artificial light at night
+  - reproducibility

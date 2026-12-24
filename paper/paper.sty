@@ -1,0 +1,140 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paper}
+\newif\ifpaperenglish
+\newif\ifpaperkeepgeometry
+\DeclareOption{keepgeometry}{\paperkeepgeometrytrue}
+\DeclareOption{english}{\paperenglishtrue}
+\DeclareOption{russian}{\paperenglishfalse}
+\ExecuteOptions{english}
+\ProcessOptions\relax
+
+\RequirePackage{iftex}
+\RequireXeTeX
+% Respect dimensions set by an existing geometry package or the class.
+\ifpaperkeepgeometry\else
+\@ifpackageloaded{geometry}{}{\RequirePackage[letterpaper,hmargin=1.5in,top=81.86bp,textheight=9in,
+  headheight=14pt,headsep=42.91bp,footskip=30pt]{geometry}}
+\fi
+\RequirePackage{fontspec}
+\setmainfont{Tempora}[
+  Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\ifpaperenglish
+  \RequirePackage[english]{babel}
+  \newcommand{\paperlabel}[1]{#1}
+  \newfontface\paperheads{STIXTwoText-Regular.otf}[Letters=SmallCaps,Script=Latin]
+\else
+  \RequirePackage[english,russian]{babel}
+  \newfontface\paperheads{STIXTwoText-Regular.otf}[Letters=SmallCaps,Script=Cyrillic]
+  \RequirePackage[russian]{translator}
+  \usedictionary{translator-basic-dictionary}
+  \usedictionary{translator-theorem-dictionary}
+  \newcommand{\paperlabel}[1]{\translate[to=Russian]{#1}}
+  \addto\captionsrussian{\renewcommand{\figurename}{\paperlabel{Figure}}}
+\fi
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{graphicx,booktabs,array,enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{caption,titlesec,fancyhdr}
+\definecolor{paperblue}{HTML}{CBDBFA}
+\definecolor{paperlink}{HTML}{C2185B}
+\definecolor{papergray}{gray}{0.50}
+\newcommand{\best}[1]{\cellcolor{paperblue}\textbf{#1}}
+\newcommand{\uncertainty}[1]{\,{\fontsize{7}{8}\selectfont\color{papergray}\(\pm #1\)}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{10}{11}%
+  \abovedisplayskip 7pt plus 2pt minus 2pt
+  \abovedisplayshortskip 3pt plus 2pt
+  \belowdisplayshortskip 4pt plus 2pt
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{22pt plus 2pt minus 3pt}
+\setlength{\floatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.1}
+\setlist[itemize]{leftmargin=2em,itemsep=3pt,parsep=0pt,topsep=4pt,label=\(\bullet\)}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+
+% Leave the running header empty to omit both the text and the rule.
+\newcommand{\paperstatus}[1]{\gdef\paper@status{#1}}
+\paperstatus{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\normalfont\normalsize\paper@status}
+\fancyfoot[C]{\normalfont\normalsize\thepage}
+\renewcommand{\headrulewidth}{%
+  \ifx\paper@status\@empty 0pt\else\ifodd\value{page}0.4pt\else 0pt\fi\fi}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\papertitle}[1]{%
+  \par\begingroup
+    \setlength{\parskip}{0pt}\raggedright
+    \fontsize{17.28}{20}\selectfont\paperheads
+    \hyphenpenalty=10000 #1\par
+  \endgroup\nobreak}
+\newcommand{\paperauthors}[1]{%
+  \par\nobreak\vspace{14pt}%
+  {\raggedright\normalfont\normalsize\bfseries
+   % Standalone author lines have no later maketitle to flush title notes.
+   \let\thanks\footnote
+   \def\and{\unskip,\space\ignorespaces}%
+   #1\par}\nobreak}
+\newcommand{\paperaffiliation}[1]{%
+  \par\nobreak
+  {\raggedright\setlength{\parskip}{1pt}\normalfont\fontsize{9}{11}\selectfont #1\par}\nobreak}
+\newcommand{\paperkeywords}[1]{%
+  \par\begingroup\leftskip=.5in\rightskip=.5in
+  \fontsize{9}{10.5}\selectfont #1\par\endgroup}
+\renewenvironment{abstract}{%
+  \par\nobreak\vspace{25pt}%
+  \begingroup\setlength{\parskip}{0pt}%
+  {\centering\fontsize{12}{14}\selectfont\paperheads\abstractname\par}%
+  \nobreak\vspace{14pt}%
+  \leftskip=.5in\rightskip=.5in\noindent\ignorespaces
+}{\par\endgroup\vspace{12pt}}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\paperheads}
+  {\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{10}{11}\selectfont\paperheads}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{.5em}{}[.]
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{0pt}{.5em}
+% The document class owns secnumdepth. Use a starred heading for an unnumbered label.
+
+\DeclareCaptionFont{paperfigure}{\fontsize{9}{10}\selectfont}
+\captionsetup{justification=justified,singlelinecheck=false,
+  format=plain,labelfont=normalfont,labelsep=period,skip=9pt}
+\captionsetup[figure]{position=bottom,font=paperfigure}
+\captionsetup[table]{position=top,font=normalsize}
+\setlength{\tabcolsep}{4pt}
+\setlength{\heavyrulewidth}{.8pt}
+\setlength{\lightrulewidth}{.5pt}
+\newcommand{\tabularsize}{\fontsize{9}{10.5}\selectfont}
+% Keep short environment names available to the manuscript.
+\theoremstyle{plain}
+\newtheorem{paperproposition}{\paperlabel{Proposition}}[section]
+\newtheorem{papertheorem}[paperproposition]{\paperlabel{Theorem}}
+\newtheorem{paperlemma}[paperproposition]{\paperlabel{Lemma}}
+\newtheorem{papercorollary}[paperproposition]{\paperlabel{Corollary}}
+\theoremstyle{definition}
+\newtheorem{paperdefinition}[paperproposition]{\paperlabel{Definition}}
+\theoremstyle{plain}
+% Backward compatibility for papers using the two original environments.
+\AtBeginDocument{%
+  \@ifundefined{claim}{\let\claim\paperproposition\let\endclaim\endpaperproposition}{}%
+  \@ifundefined{definition}{\let\definition\paperdefinition\let\enddefinition\endpaperdefinition}{}}
+\endinput

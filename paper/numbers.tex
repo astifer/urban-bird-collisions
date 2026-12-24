@@ -1,0 +1,109 @@
+% Derived by exhibits.py from data/ and results/. Edit the generator to change these values.
+\newcommand{\caseRows}{%
+  04:51 & Special & 01067 & 1,067~m \\%
+  04:53 & Routine & 01067 & 1,067~m \\%
+  05:53 & Routine & 22000 & Unlimited \\%
+  06:53 & Routine & 22000 & Unlimited \\%
+}
+\newcommand{\coverageRows}{%
+  Spring & 1,405 & 731 & 263 & 411 & 4,021 \\%
+  Autumn & 1,788 & 696 & 410 & 682 & 7,126 \\%
+}
+\newcommand{\stationRows}{%
+  Chicago & Midway & 2000–2020 & 1,405 & 95.3\% & 601/602 \\%
+  Chicago & O’Hare & 2000–2020 & 1,405 & 95.9\% & 643/643 \\%
+  Toronto & Pearson & 2009–2018 & 743 & 96.8\% & 381/381 \\%
+  Toronto & Billy Bishop & 2009–2018 & 744 & 98.6\% & 422/422 \\%
+  New York & LaGuardia & 2022–2024 & 273 & 95.4\% & 113/113 \\%
+  New York & John F. Kennedy & 2022–2024 & 273 & 95.4\% & 111/111 \\%
+  New York & Newark Liberty & 2022–2024 & 273 & 95.2\% & 105/105 \\%
+}
+\newcommand{\histBars}{%
+  \fill[measured] (0.06,0) rectangle (0.94,210);%
+  \fill[measured] (1.06,0) rectangle (1.94,153);%
+  \fill[measured] (2.06,0) rectangle (2.94,99);%
+  \fill[mixed] (2.06,99) rectangle (2.94,100);%
+  \fill[measured] (3.06,0) rectangle (3.94,54);%
+  \fill[mixed] (3.06,54) rectangle (3.94,55);%
+  \fill[measured] (4.06,0) rectangle (4.94,58);%
+  \fill[mixed] (4.06,58) rectangle (4.94,60);%
+  \fill[measured] (5.06,0) rectangle (5.94,35);%
+  \fill[mixed] (5.06,35) rectangle (5.94,43);%
+  \fill[measured] (6.06,0) rectangle (6.94,43);%
+  \fill[mixed] (6.06,43) rectangle (6.94,50);%
+  \fill[measured] (7.06,0) rectangle (7.94,67);%
+  \fill[mixed] (7.06,67) rectangle (7.94,71);%
+  \fill[measured] (8.06,0) rectangle (8.94,5);%
+  \fill[mixed] (8.06,5) rectangle (8.94,30);%
+  \fill[measured] (9.06,0) rectangle (9.94,6);%
+  \fill[mixed] (9.06,6) rectangle (9.94,31);%
+  \fill[measured] (10.06,0) rectangle (10.94,1);%
+  \fill[mixed] (10.06,1) rectangle (10.94,16);%
+  \fill[mixed] (11.06,0) rectangle (11.94,21);%
+  \fill[mixed] (12.06,0) rectangle (12.94,23);%
+  \fill[mixed] (13.06,0) rectangle (13.94,4);%
+  \fill[mixed] (14.06,0) rectangle (14.94,13);%
+  \fill[mixed] (15.06,0) rectangle (15.94,44);%
+  \fill[mixed] (16.06,0) rectangle (16.94,26);%
+  \fill[mixed] (17.06,0) rectangle (17.94,34);%
+  \fill[mixed] (18.06,0) rectangle (18.94,10);%
+  \fill[unlimited] (22.06,0) rectangle (22.94,411);%
+}
+\newcommand{\posteriorRows}{%
+  Cloud ceiling code & 0.739\,\bounds{0.671, 0.810} & 1.020\,\bounds{0.957, 1.086} \\%
+  Code \(\times\) lighted area & 0.863\,\bounds{0.788, 0.943} & 0.991\,\bounds{0.932, 1.055} \\%
+}
+\newcommand{\sensitivityRows}{%
+  All valid reports & 1,405 & 0.79\,\bounds{0.67, 0.93} \\%
+  Unadjusted solar times & 1,405 & 0.79\,\bounds{0.67, 0.93} \\%
+  Routine reports only & 1,405 & 0.79\,\bounds{0.68, 0.93} \\%
+  Only nights with a measured ceiling throughout & 731 & 0.82\,\bounds{0.64, 1.04} \\%
+  Logarithm of measured height & 1,405 & 0.95\,\bounds{0.73, 1.24} \\%
+}
+\newcommand{\forestMarks}{%
+  \draw[black!23, line width=.3pt] (115.5963,-6) -- (115.5963,-131);%
+  \node[below] at (115.5963,-133) {0.2};%
+  \draw[black!23, line width=.3pt] (147.5698,-6) -- (147.5698,-131);%
+  \node[below] at (147.5698,-133) {0.3};%
+  \draw[black!23, line width=.3pt] (187.8516,-6) -- (187.8516,-131);%
+  \node[below] at (187.8516,-133) {0.5};%
+  \draw[black!23, line width=.3pt] (214.3846,-6) -- (214.3846,-131);%
+  \node[below] at (214.3846,-133) {0.7};%
+  \draw[black!70, line width=.65pt] (242.5107,-6) -- (242.5107,-131);%
+  \node[below] at (242.5107,-133) {1};%
+  \draw[black!23, line width=.3pt] (274.4842,-6) -- (274.4842,-131);%
+  \node[below] at (274.4842,-133) {1.5};%
+  \node[anchor=east,font=\bfseries\footnotesize] at (388,0) {Estimate [95\% CI]};%
+  \node[anchor=west,font=\bfseries\small] at (0,0) {4 km vs 1 km};%
+  \node[anchor=west] at (7,-17) {51.85\% lit};%
+  \draw[measured,line width=1.15pt] (203.6803,-17) -- (253.2393,-17);%
+  \draw[measured,line width=.65pt] (203.6803,-19) -- ++(0,4) (253.2393,-19) -- ++(0,4);%
+  \node[anchor=east] at (388,-17) {0.837\,\bounds{0.611, 1.146}};%
+  \fill[measured] (228.4598,-17) circle (2.8pt);%
+  \node[anchor=west] at (7,-34) {100\% lit};%
+  \draw[measured,line width=1.15pt] (210.9600,-34) -- (236.9380,-34);%
+  \draw[measured,line width=.65pt] (210.9600,-36) -- ++(0,4) (236.9380,-36) -- ++(0,4);%
+  \node[anchor=east] at (388,-34) {0.790\,\bounds{0.670, 0.932}};%
+  \fill[measured] (223.9490,-34) circle (2.8pt);%
+  \node[anchor=west] at (7,-51) {\bfseries Ratio of ratios};%
+  \draw[measured,line width=1.15pt] (206.8923,-51) -- (269.1075,-51);%
+  \draw[measured,line width=.65pt] (206.8923,-53) -- ++(0,4) (269.1075,-53) -- ++(0,4);%
+  \node[anchor=east] at (388,-51) {\bfseries 0.944\,\bounds{0.637, 1.401}};%
+  \fill[measured] (237.9999,-51) ++(0,4) -- ++(4,-4) -- ++(-4,-4) -- ++(-4,4) -- cycle;%
+  \node[anchor=west,font=\bfseries\small] at (0,-68) {All unlimited vs 1 km};%
+  \node[anchor=west] at (7,-85) {51.85\% lit};%
+  \draw[unlimited,line width=1.15pt] (170.9557,-85) -- (252.3532,-85);%
+  \draw[unlimited,line width=.65pt] (170.9557,-87) -- ++(0,4) (252.3532,-87) -- ++(0,4);%
+  \node[anchor=east] at (388,-85) {0.676\,\bounds{0.404, 1.133}};%
+  \fill[unlimited] (211.6544,-85) circle (2.8pt);%
+  \node[anchor=west] at (7,-102) {100\% lit};%
+  \draw[unlimited,line width=1.15pt] (113.6988,-102) -- (170.5673,-102);%
+  \draw[unlimited,line width=.65pt] (113.6988,-104) -- ++(0,4) (170.5673,-104) -- ++(0,4);%
+  \node[anchor=east] at (388,-102) {0.280\,\bounds{0.195, 0.402}};%
+  \fill[unlimited] (142.1331,-102) circle (2.8pt);%
+  \node[anchor=west] at (7,-119) {\bfseries Ratio of ratios};%
+  \draw[unlimited,line width=1.15pt] (110.4048,-119) -- (235.5738,-119);%
+  \draw[unlimited,line width=.65pt] (110.4048,-121) -- ++(0,4) (235.5738,-121) -- ++(0,4);%
+  \node[anchor=east] at (388,-119) {\bfseries 0.414\,\bounds{0.187, 0.916}};%
+  \fill[unlimited] (172.9893,-119) ++(0,4) -- ++(4,-4) -- ++(-4,-4) -- ++(-4,4) -- cycle;%
+}

@@ -1,0 +1,33 @@
+# Local research and exploratory reports
+/work/
+/outputs/
+/build_report.py
+/data.tar.gz
+/code.tar.gz
+/paper/data.tar.gz
+
+# Private notes and generated deposit package
+/paper/Zenodo-metadata.txt
+/paper/Проверка.md
+/paper/Chicago-ceiling-reproduction.zip
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# XeLaTeX and local previews
+/paper/.build/
+/paper/article.pdf
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz

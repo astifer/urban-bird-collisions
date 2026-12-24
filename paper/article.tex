@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+\documentclass[10pt,letterpaper,twoside]{article}
+\usepackage{paper}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage[colorlinks=true,allcolors=paperlink]{hyperref}
+\hypersetup{pdftitle={Interpreting the cloud ceiling axis in a Chicago bird collision study},pdfauthor={Artem Pereverzev},
+  pdfsubject={Technical note on Figure S3I of Van Doren et al. (2021)}}
+\definecolor{measured}{HTML}{1B4779}
+\definecolor{mixed}{HTML}{D08330}
+\definecolor{unlimited}{HTML}{137B66}
+\newcommand{\bounds}[1]{{\fontsize{8.4}{9.4}\selectfont\color{black!72}[#1]}}
+\newcommand{\tabnote}[1]{\par\vspace{3pt}{\raggedright\fontsize{9}{10}\selectfont #1\par}}
+\newcommand{\refentry}[2]{\par\raggedright\hangindent=1.8em\hangafter=1%
+  \makebox[1.8em][l]{\hypertarget{ref#1}{[#1]}}#2\par}
+\input{numbers}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+
+\papertitle{Interpreting the cloud ceiling axis\\in a Chicago bird collision study}
+\paperauthors{Artem Pereverzev}
+
+\begin{abstract}
+Figure S3I of Van Doren et al. (2021) plots predicted bird fatalities against cloud ceiling in metres. The weather archive assigns the code 22000 to an unlimited ceiling. I reconstructed the predictor for all 3,193 nights used in the seasonal count models. Of 602 spring nights with a numerical mean above 10,000, 601 included an unlimited report. I then estimated separate associations for measured height and the frequency of unlimited reports. At full lighting, the fitted count ratio for a 4~km versus a 1~km ceiling was 0.79 (95\% confidence interval 0.67–0.93). Evidence that this height contrast changed with lighting was inconclusive. The original association remains plausible, but the upper end of the axis cannot be read as a continuous range of physical heights.
+\end{abstract}
+
+\section{One night at Chicago Midway}
+
+Van Doren et al. studied fatal bird collisions at McCormick Place in Chicago \hyperlink{ref1}{[1]}. Their spring analysis associated lower ceilings with more collisions when more window area was lit. A single night in the public archive \hyperlink{ref2}{[2]} illustrates why the meaning of “lower” matters.
+
+\begin{table}[H]
+\caption{Midway reports on 28 April 2018, UTC}
+\centering\tabularsize
+\begin{tabular}{@{}l@{\hskip 26pt}l@{\hskip 26pt}r@{\hskip 26pt}r@{}}
+\toprule
+Time & Report type & Ceiling field & Meaning \\
+\midrule
+\caseRows
+\bottomrule
+\end{tabular}
+\tabnote{The middle third of the night of 27–28 April, local dates. A daily summary at 05:59 UTC carried the missing code 99999 and was excluded. Times refer to observations at the airport.}
+\end{table}
+
+The two reports with measured ceilings both gave 1,067~m. The other two reports with valid codes indicated unlimited ceiling. Averaging the four numbers gives \textbf{11,533.5}. The model input for that morning, converted back with the authors’ stored scaling parameters, is also \textbf{11,533.5}. No report placed a ceiling at that height.
+
+In aviation weather observations, a ceiling usually requires cumulative sky coverage of at least five eighths. Vertical visibility into a surface obstruction can also define the ceiling \hyperlink{ref3}{[3]}. Some clouds may therefore be present when the ceiling is unlimited. The 05:53 report above, for example, recorded scattered clouds.
+
+\section{Reconstructing the predictor}
+
+I used the Chicago Midway observations bundled with the study, including routine and special reports. The field map in the study archive reads positions 71–75 as ceiling height and treats 99999 as missing. Their analysis takes the arithmetic mean over the selected part of each night. The plotting code then reverses standardization and labels the axis in metres \hyperlink{ref2}{[2]}.
+
+\newpage
+I recovered the archived values directly from the stored centre and scale attributes. I independently rebuilt the night windows from each report’s coordinates and the solar calculations used in the R package maptools \hyperlink{ref4}{[4]}. The analysis uses reports from 33\% up to, but excluding, 66\% of the sunset-to-sunrise interval. Each qualifying report receives equal weight, regardless of the time since the previous report.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=15.6pt,y=.224pt,font=\fontsize{8.5}{10}\selectfont,inner sep=2pt]
+  \fill[black!5] (10,0) rectangle (23,430);
+  \foreach \y in {0,100,200,300,400}{
+    \draw[black!22,line width=.3pt] (0,\y) -- (23,\y);
+    \node[left] at (0,\y) {\y};}
+  \histBars
+  \draw[black!70,line width=.4pt] (0,430) -- (0,0) -- (23,0);
+  \foreach \x in {0,2,...,22}{
+    \draw[black,line width=.36pt] (\x,0) -- ++(0,-10);
+    \node[below] at (\x,-11) {\x};}
+  \node at (11.5,-100) {Nightly mean of the reported codes (thousands)};
+  \node[align=left,anchor=west] at (10.7,273)
+    {\textbf{601 of 602 nights}\\above 10,000 included an\\unlimited report.};
+  \foreach \k/\colour/\description in {0/measured/Measured throughout (731),
+      9.4/mixed/Mixed reports (263),16.8/unlimited/All unlimited (411)}{
+    \fill[\colour] (\k,470) rectangle ++(.46,30);
+    \node[anchor=west] at (\k+.56,485) {\description};}
+\end{tikzpicture}
+\caption{Number of spring nights by numerical mean. Bins start at the labelled lower limit and span 1,000 units. The last bar represents exactly 22,000. Shading marks the region above 10,000.}
+\end{figure}
+
+\subsection{Agreement with the archive}
+
+Using unadjusted solar times, 26 nightly means differed from the archive by more than 0.001~m. All six spring and twenty autumn discrepancies fell on or next to a US daylight-saving transition. Shifting the affected solar endpoint by the change in civil UTC offset on its local date reproduced every archived mean within 0.001~m. I identified this adjustment after inspecting discrepancies. It reconstructs the stored values without establishing the exact time-zone settings of the original computer.
+
+\begin{table}[H]
+\caption{Ceiling status during the selected part of each night}
+\centering\tabularsize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Season & Nights & Measured only & Mixed & Unlimited only & Fatalities \\
+\midrule
+\coverageRows
+\bottomrule
+\end{tabular}
+\tabnote{Of 5,292 nonmissing spring reports, 1,737 carried the unlimited code. All 967 autumn nights with means above 10,000 included that code. The two seasons refer to 2000–2020.}
+\end{table}
+
+\section{Separating height from reporting status}
+
+For a night with \(n\) valid reports, let \(U\) be the fraction coded 22000. Let \(F\) be the sum of the measured heights in kilometres divided by \textbf{all} \(n\) reports. Unlimited reports contribute zero to that sum. The numerical predictor \(C\), expressed in thousands of metres, satisfies an exact identity.
+
+\begin{equation*}
+  C = F + 22U
+\end{equation*}
+
+With only measured ceilings, \(C\) equals their mean height in kilometres. With only unlimited reports, \(C\) equals 22. On mixed nights, \(C\) changes with both the measured heights and the proportion of unlimited reports. In spring, the squared correlation between \(C\) and \(U\) was 0.953. This describes variation in the predictor itself. It says nothing about the fraction of variation in bird deaths explained by weather.
+
+\newpage
+\subsection{Does the same pattern occur at other stations?}
+
+I used NOAA weather reports from six other airports \hyperlink{ref5}{[5]} to check how often the upper end of the scale reflected unlimited reports. For each station, I calculated the squared Pearson correlation between the nightly mean code \(C\) and the fraction of unlimited reports \(U\).
+
+\begin{table}[H]
+\caption{Spring ceiling codes at seven airport stations}\label{tab:stations}
+\centering\tabularsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Metro area & Station & Years & Nights & \(R^2\) & With 22000 / total \\
+\midrule
+\stationRows
+\bottomrule
+\end{tabular}
+\tabnote{\(R^2\) measures the share of variation in \(C\) explained by \(U\) in a linear regression with an intercept. Both counts in the last column refer only to nights with a mean code above 10,000 (\(C>10\)). Chicago uses the study nights, Toronto uses dates with recorded collisions and eligible weather data \hyperlink{ref6}{[6]}, and New York includes every morning from 2 March to 31 May. O’Hare and both Toronto stations use routine reports only.}
+\end{table}
+
+Across stations, \(U\) accounted for 95.2\% to 98.6\% of the variation in \(C\) (Table~\ref{tab:stations}). Only one nightly mean above 10,000 came entirely from measured ceilings. At Midway on 12 March 2016, all four reports gave 10,668~m. The high correlations partly follow from the \(22U\) term in \(C\). Nearby stations also share dates. The comparison shows how a common coding rule shapes the upper end of the axis across sites. It does not test the association with bird mortality.
+
+\subsection{Reproducing the published association}
+
+I read the authors’ stored posterior draws and followed their rule for retaining the selected spatial and temporal scales. This yielded 22,222 spring and 31,863 autumn draws out of 100,000 per season. The exponentiated coefficients below agree with Tables~S1 and~S2 to the displayed precision. I did not rerun the original sampler.
+
+\begin{table}[H]
+\caption{Published model, exponentiated coefficients}
+\centering\tabularsize
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Term & Spring, median [95\% CrI] & Autumn, median [95\% CrI] \\
+\midrule
+\posteriorRows
+\bottomrule
+\end{tabular}
+\tabnote{CrI denotes a posterior credible interval. Each continuous variable is standardized within season. The archived spring scaling factor for the ceiling variable is 8,712.923 code units.}
+\end{table}
+
+\subsection{An independent count model}
+
+For each season I fitted a negative binomial regression with log link and variance \(\mu + \alpha\mu^2\) to the nightly fatality counts, including zeros. I retained the terms for lighted area, regional and local migration, moon illumination, wind, visibility, date and year, together with the published interactions [\hyperlink{ref1}{1}, \hyperlink{ref2}{2}]. The first fit used \(C\). In the second, I replaced \(C\) and its interactions with light, migration and moon illumination by separate terms for \(F\) and \(U\), each with those same interactions.
+
+A single \(C\) term imposes a restriction. On the log scale, the contrast from 1~km to all unlimited reports must be \textbf{seven times} the contrast from 1~km to 4~km, because \((22-1)/(4-1)=7\). The same restriction applies to modification by light. The two-component model lets the data determine these contrasts separately.
+
+\newpage
+\section{What changes with lighting?}
+
+I compared the 5th and 95th percentiles of lighted window area used in Fig.~S3I, 51.85\% and 100\%. Both represent illuminated buildings. At each lighting level, I compared an average measured ceiling of 4~km with 1~km, with a ceiling reported throughout. I also compared all unlimited reports with a 1~km ceiling. Other continuous predictors were set to their standardized reference values and visibility to its highest category.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1pt,y=1.235pt,inner sep=1pt,font=\fontsize{9}{10}\selectfont]
+  \forestMarks
+\end{tikzpicture}
+\caption{Spring count ratios from the two-component model, on a log scale. Diamonds compare the two lighting levels (100\% divided by 51.85\%). The vertical line denotes equality. The 95\% confidence intervals use a year-clustered sandwich covariance and a \(t\) reference with 20 degrees of freedom.}
+\end{figure}
+
+\subsection{Two distinct questions}
+
+\textbf{Does height matter at full lighting?} The archived draws give a median expected count ratio of 0.833 (95\% credible interval 0.792–0.877) for 4~km versus 1~km. My fit using the original coding gives 0.834. Separating the two components yields 0.790. All three estimates associate lower ceilings with more fatalities at full lighting.
+
+\textbf{Is that association stronger at full lighting?} Dividing the 4~km to 1~km ratio at full lighting by the corresponding ratio at 51.85\% gives 0.944. Its interval spans both weaker and stronger associations. The analogous ratio for unlimited reports versus 1~km is 0.414. An interval excluding one for only the second comparison does not establish that the two interaction estimates violate the sevenfold restriction.
+
+Writing the two light interaction coefficients as \(b_F\) and \(b_U\), the coded model requires \(b_U = 22b_F\). The direct test of that restriction gave \(F(1,20) = 0.179\), \(p = 0.677\). Autumn estimates were less suggestive of modification by light for either comparison, with ratios of ratios of 0.98 (0.71–1.36) and 0.93 (0.62–1.41), respectively.
+
+\newpage
+\section{How strong is the evidence?}
+
+\subsection{Functional form and sampling}
+
+Of 154 spring nights at full lighting, 79 had measured ceilings throughout, 48 had only unlimited reports and 27 mixed the two. Across all lighting levels, the median on the 731 nights with measured ceilings throughout was 2.03~km. The 5th and 95th percentiles were 0.17 and 7.62~km. Thus 1~km and 4~km both lie within the observed range.
+
+\begin{table}[H]
+\caption{Spring count ratio at full lighting, 4 km versus 1 km}
+\centering\tabularsize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Two-component specification or subset & Nights & Ratio [95\% CI] \\
+\midrule
+\sensitivityRows
+\bottomrule
+\end{tabular}
+\tabnote{The measured-only subset contains no unlimited reports, so its model has one height term. The logarithmic model averages log heights over all reports, assigning zero contribution to unlimited reports while retaining \(U\) separately.}
+\end{table}
+
+The choice of height scale mattered more than the time adjustment. In a model using log heights, the full-light interval included one. The data provide limited information about the precise shape of the response.
+
+A joint test of all four restrictions on the main term and its interactions gave \(F(4,20) = 3.44\), \(p = 0.027\). Without 2020, \(p = 0.060\). This is some evidence against the full set of restrictions. It does not isolate a problem with the light interaction. These exploratory checks use nominal intervals and tests, with only 21 years available for clustering.
+
+\subsection{Why a change in significance can mislead}
+
+I generated 500 sets of spring counts from the fitted single-predictor model, keeping the observed covariates fixed. In 362 simulations, the coded interaction and the unlimited-versus-1~km interaction both had \(p < 0.05\), while the 4~km versus 1~km interaction in the two-component fit had \(p \geq 0.05\). This pattern can arise even when the sevenfold restriction holds by construction. The simulation assumes conditionally independent nights. Its frequency is specific to the fitted model.
+
+\subsection{Predictive performance}
+
+With each year held out in turn, the mean spring negative log predictive score was 1.7521 for the coded model and 1.7524 for the two-component model. Smaller is better. The latter scored better in 11 of 21 years. Omitting the ceiling terms gave 1.7810. These comparisons use observed weather and retain the original choice of time window. They offer little support for a predictive gain from separating the terms.
+
+\newpage
+\section{Implications for the figure}
+
+Figure~S3I plots predicted collision counts against the mean of the valid ceiling codes recorded during the middle third of each night. Because the weather archive assigns the code 22000 to an unlimited ceiling, a larger share of unlimited reports can raise the mean even when the measured heights stay the same.
+
+In the spring sample, the largest nightly mean based entirely on measured ceilings was 10.668~km. All 525 nights above 15,000 on the coded scale included at least one unlimited report. The spring data therefore cannot support a comparison of measured ceilings at 10 and 20~km, even though both values appear on the axis. Explaining how unlimited reports enter the mean clarifies the scale without refitting the model.
+
+A revised figure could show a height curve for nights with measured ceilings throughout and a separate estimate for nights with only unlimited reports. Mixed nights could be displayed by their proportion of unlimited reports.
+
+\subsection{Scope and limitations}
+
+The contrast estimates describe numbers of birds found at one building. Changes in migration, weather and lighting may coincide. A station report can also differ from conditions at the building. These data cannot determine individual collision probabilities, the causal effect of changing a ceiling, or how many birds an intervention would save.
+
+The evidence supports clarifying the axis. It leaves open how strongly lighting modifies the association with measured height. The analysis does not overturn the study’s broader finding that lighting is associated with bird mortality.
+
+\subsection{Data and reproducibility}
+
+The accompanying archive contains the derived nightly data, a subset of weather reports and posterior draws, the analysis scripts and numerical results. It also documents the source files, time adjustment and two independently implemented likelihood checks. The Chicago study data are credited to Van Doren et al.~\hyperlink{ref2}{[2]} under CC BY 4.0. The archive includes nightly totals, station-specific selection rules and source file checksums for the six additional stations [\hyperlink{ref5}{5}, \hyperlink{ref6}{6}].
+
+\section*{References}
+
+{\refentry{1}{Van Doren BM, Willard DE, Hennen M, Horton KG, Stuber EF, Sheldon D, Sivakumar AH, Wang J, Farnsworth A, Winger BM (2021). Drivers of fatal bird collisions in an urban center. PNAS 118(24), e2101666118. SI Appendix, Fig.~S3I and Tables S1–S2. \href{https://doi.org/10.1073/pnas.2101666118}{10.1073/pnas.2101666118}}
+
+\refentry{2}{Van Doren B et al. (2021). Dataset for “Drivers of fatal bird collisions in an urban center”. Mendeley Data, version 1. \href{https://doi.org/10.17632/mjvt3yxdkv.1}{10.17632/mjvt3yxdkv.1}}
+
+\refentry{3}{Federal Climate Complex (2013). Data Documentation for Integrated Surface Data. 10 July, p.~8, positions 71–75. \href{https://www.ncei.noaa.gov/pub/data/noaa/ISH-DVD2012/ish-format-document.pdf\#page=8}{NOAA format specification}}
+
+\refentry{4}{Bivand R, Lewin-Koh N (2021). maptools, version 1.1-1. R package. Solar calculations by S.~P.~Luque. \href{https://cran.r-project.org/src/contrib/Archive/maptools/maptools_1.1-1.tar.gz}{CRAN source archive}}
+
+\refentry{5}{NOAA National Centers for Environmental Information. Integrated Surface Database. \href{https://registry.opendata.aws/noaa-isd/}{Global Hourly} and \href{https://www.ncei.noaa.gov/pub/data/noaa/}{annual station files}. Station identifiers and years are listed in the accompanying archive.}
+
+\refentry{6}{Dakin R (2023). Data and analysis for: What causes bird-building collision risk? Seasonal dynamics and weather drivers. Figshare, version 1. Toronto dates from FLAP Canada. \href{https://doi.org/10.6084/m9.figshare.14226167.v1}{10.6084/m9.figshare.14226167.v1}}}
+
+\lead{Disclosure} OpenAI Codex assisted with data processing, statistical checks, figure preparation and drafting. This independent technical note has not undergone peer review.
+
+\end{document}
